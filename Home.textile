@@ -3,4 +3,6 @@ Welcome to the recaptcha wiki!
 h2. Rails 3 installation
 
 Put in your Gemfile following line:
+```ruby
 gem "recaptcha", :require => "recaptcha/rails"
+```
