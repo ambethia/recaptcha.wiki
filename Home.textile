@@ -1,8 +1,1 @@
-Welcome to the recaptcha wiki!
-
-h2. Rails 3 installation
-
-Put in your Gemfile following line:
-```ruby
-gem "recaptcha", :require => "recaptcha/rails"
-```
+ - [Add multiple widgets to the same page](https://github.com/ambethia/recaptcha/wiki/Add-multiple-widgets-to-the-same-page)
