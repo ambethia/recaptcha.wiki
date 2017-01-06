@@ -14,8 +14,8 @@ By looking at the files in the gem you will see that you can easily add some att
 ### How to use
 Simply add them as optional parameters to the recaptcha:
 
-`<%= recaptcha_tags('callback': 'recaptcha_callback') %>`
+`<%= recaptcha_tags(callback: 'recaptcha_callback', id: 'boogie', sitekey: 'blahblahblahblah' ) %>`
 
 This produces a recapcha like this:
 
-`<div class="g-recaptcha" data-callback="recaptcha_callback" data-sitekey="blahblahblahblah">`
+`<div class="g-recaptcha" data-callback="recaptcha_callback" data-sitekey="blahblahblahblah" id="oogie">`
