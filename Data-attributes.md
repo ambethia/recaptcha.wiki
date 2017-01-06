@@ -18,4 +18,4 @@ Simply add them as optional parameters to the recaptcha:
 
 This produces a recapcha like this:
 
-`<div class="g-recaptcha" data-callback="recaptcha_callback" data-sitekey="blahblahblahblah" id="oogie">`
+`<div class="g-recaptcha" data-callback="recaptcha_callback" data-sitekey="blahblahblahblah" id="boogie">`
