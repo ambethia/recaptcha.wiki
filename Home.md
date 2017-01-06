@@ -1,2 +1,2 @@
  - [Add multiple widgets to the same page](https://github.com/ambethia/recaptcha/wiki/Add-multiple-widgets-to-the-same-page)
-- [Data attributes](https://github.com/ambethia/recaptcha/wiki/Data-attributes)
+ - [Data attributes](https://github.com/ambethia/recaptcha/wiki/Data-attributes)
