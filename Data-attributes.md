@@ -8,6 +8,8 @@ By looking at the files in the gem you will see that you can easily add some att
 * callback
 * expired_callback
 * size
+* sitekey
+* id
 
 ### How to use
 Simply add them as optional parameters to the recaptcha:
