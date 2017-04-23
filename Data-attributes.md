@@ -16,6 +16,6 @@ Simply add them as optional parameters to the recaptcha:
 
 `<%= recaptcha_tags(callback: 'recaptcha_callback', id: 'boogie', sitekey: 'blahblahblahblah' ) %>`
 
-This produces a recapcha like this:
+This produces a recaptcha like this:
 
 `<div class="g-recaptcha" data-callback="recaptcha_callback" data-sitekey="blahblahblahblah" id="boogie">`
