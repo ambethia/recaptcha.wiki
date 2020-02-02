@@ -33,7 +33,7 @@ Demo of an almost full cycle of the use of recaptcha v3 and v2 with Turbolinks (
             # $('.field_with_errors input:first').focus()
           
           update_recaptcha_token = (el_id,token)->
-            hiddenInput = document.getElementById('g-recaptcha-response-signup')
+            hiddenInput = document.getElementById(el_id)
             hiddenInput.value = token
           
           $(form).on 'ajax:success', (e, data, status, xhr) ->
