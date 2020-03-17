@@ -35,6 +35,8 @@ Demo of an almost full cycle of the use of recaptcha v3 and v2 with Turbolinks (
           update_recaptcha_token = (el_id,token)->
             hiddenInput = document.getElementById(el_id)
             hiddenInput.value = token
+            hiddenInput.innerHTML = '' # for some reason, Recaptcha populates the input with DOM elements that add additional token param on submit (with nil value), I think it cause rails not notice the correct param.
+
           
           $(form).on 'ajax:success', (e, data, status, xhr) ->
             Turbolinks.visit('some_page')
