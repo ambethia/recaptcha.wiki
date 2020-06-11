@@ -20,7 +20,8 @@ Demo of an almost full cycle of the use of recaptcha v3 and v2 with Turbolinks (
         end
       end
       
-      
+ ### load with Sprockets:
+
       # js - > users_new.js.coffee
       class @users_new
         constructor: ->
@@ -37,7 +38,7 @@ Demo of an almost full cycle of the use of recaptcha v3 and v2 with Turbolinks (
             hiddenInput.value = token
             hiddenInput.innerHTML = '' # for some reason, Recaptcha populates the input with DOM elements that add additional token param on submit (with nil value), I think it cause rails not notice the correct param.
 
-          
+          form = document.getElementByid('your_form_id')
           $(form).on 'ajax:success', (e, data, status, xhr) ->
             Turbolinks.visit('some_page')
           $(form).on 'ajax:error', (e, data, status, xhr) ->
@@ -45,14 +46,6 @@ Demo of an almost full cycle of the use of recaptcha v3 and v2 with Turbolinks (
 
           $(form).on 'click', ':submit' ()->
             $(form).submit()
-      
-      
-      # view > new.html.erb > users_new
-      <% if @show_checkbox_recaptcha %>
-        <%= recaptcha_tags site_key: ENV['RECAPTCHA_SITE_KEY_V2'] %> # we need to add SITE_KEY for v2, as the v3 uses 'Recaptcha.configure'
-      <% else %>
-        <%= recaptcha_v3(action: 'signup', turbolinks: true, callback: 'update_recaptcha_token') %>
-      <% end %>
       
       
 Not Recaptcha directly, but will help a lot with Turbolinks, as it will load specific js to every page if exist, in our case on error with the form, the browser garbage collector will remove our previous js listeners with the replaced HTML elements, and call the new js for the page with the error.
@@ -75,3 +68,58 @@ fixes the duplicate token problem, with loading new token on reload.
       # will load the right js for every page by controller-action name
       document.addEventListener "turbolinks:load", ->
         new Init()
+
+### load with Webpacker:
+The way to load page-specific js code is changed, unlike sprockets, with webpack all the javascript is conserved inside modules, so we need to declare it before we can call it (and also otherwise they are not added to our file)
+
+    # javascript/packs/application.js
+    import {posts_show              } from '../per_page/posts_show';
+    import {users_new               } from '../per_page/users_new';
+    const pages = {posts_show, users_new};
+    document.addEventListener("turbolinks:load", () => {
+        # I am using gon to save the page name, but you can add page name to document body and then const page = document.body.className
+        const page = gon.controller_full
+        # check if method exist if true execute
+        if ('function' === typeof pages[page]){
+          new pages[page]
+        }
+    });
+    # we need to add this method to windows otherwise our callback will not find it
+    # not realy happy with this solution, but could not come up with anything better
+    window.update_recaptcha_token = (el_id,token) => {
+        let hiddenInput = document.getElementById(el_id)
+        hiddenInput.value = token
+        hiddenInput.innerHTML = ''
+    }
+
+And lastly to import and call our page we need to export it as:
+
+    # javascript/per_page.users_new.js
+    import {on_error_replace_page_with_recived_respons} from './methods/replace_page_from_response'
+    export class users_new {
+        constructor() {
+            form = document.getElementByid('your_form_id')
+            $(form).on('ajax:success', (event) => {
+                Turbolinks.visit('some_page')
+            });
+            $(form).on('ajax:error', (event) => {
+                data = event.detail[0]
+                on_error_replace_page_with_recived_respons(data)
+            });
+        }
+    }
+You may notice that we importing `on_error_replace_page_with_recived_respons` as we moved it to separate a separate file, wrapping with 'module', this way we can call it inside other page-specific files, and Webpack will do all the job of organizing the methods for us.
+
+    # javascript/per_page/methods/on_error_replace_page_with_recived_respons.js
+    export const on_error_replace_page_with_recived_respons = (data) ->
+        $(body).html( data.body.innerHTML )
+        # load will load the scripts again
+        Turbolinks.dispatch 'turbolinks:load' # will reload js if this is how your turbolinks works
+        scrollTo(0, 0)
+### Our view:
+      # view > new.html.erb > users_new
+      <% if @show_checkbox_recaptcha %>
+        <%= recaptcha_tags site_key: ENV['RECAPTCHA_SITE_KEY_V2'] %> # we need to add SITE_KEY for v2, as the v3 uses 'Recaptcha.configure'
+      <% else %>
+        <%= recaptcha_v3(action: 'signup', turbolinks: true, callback: 'update_recaptcha_token') %>
+      <% end %>
