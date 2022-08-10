@@ -102,7 +102,6 @@ Now modify your controller:
 ```ruby
 def create
   @user = User.new user_params
-  @user.validate
 
   check = (verify_recaptcha action: 'signup', minimum_score: 0.7, secret_key: ENV['RECAPTCHA_SECRET_V3']) ||
     (verify_recaptcha model: @user, secret_key: ENV['RECAPTCHA_SECRET'])
@@ -110,6 +109,7 @@ def create
   if check && @user.save
     # Everything is good
   else
+    @user.validate # add any other validation errors
     render :new
   end
 end
