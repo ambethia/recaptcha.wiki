@@ -9,7 +9,7 @@ You'll need keys for both Recaptcha v3 and v2 so go ahead and grab those if you 
 By default we'll use Recaptcha v3. It must be wrapped in a turbo frame (please note that your form can also be wrapped):
 
 ```html
-<%= turbo_frame_tag user do |f| %>
+<%= turbo_frame_tag user do %>
   <%= form_with model: user do |f| %>
     <!-- your form fields here... -->
 
