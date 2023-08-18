@@ -82,6 +82,8 @@ At this point we are simply displaying a placeholder for our new captcha. It wil
 Now create a new Stimulus controller:
 
 ```js
+// recaptcha_v2_controller.js
+
 import { Controller } from "@hotwired/stimulus"
 
 export default class extends Controller {
