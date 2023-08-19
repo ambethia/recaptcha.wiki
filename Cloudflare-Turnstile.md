@@ -22,13 +22,13 @@ end
 ```
 
 - Load it in your initializers, e.g. config/initializers/monkey_patches.rb:
-```
+```ruby
 require Rails.root.join('lib/recaptcha.rb')
 ```
 
 2. Update your config to use the API Servers
 
-```
+```ruby
 # config/initializers/recaptcha.rb
 Recaptcha.configure do |config|
   # Cloudflare Turnstile
@@ -43,19 +43,19 @@ end
 
 - Force the addition of the `cf-turnstile` classname on the recaptcha tag:
 
-```
+```ruby
 recaptcha_tags class: 'cf-turnstile'
 ```
 
 - If PR#461 has been merged, you need to add the json: true option to ensure that we send the data via JSON and POST:
 
-```
+```ruby
 recaptcha_tags class: 'cf-turnstile', json: true
 ```
 
 - In addition, although "actions" verification is only available in reCAPTCHA v3 service, Turnstile actually supports it with v2. However, you must supply them as data-attributes on the recaptcha tag as `data-action`:
 
-```
+```ruby
 recaptcha_tags class: 'cf-turnstile', json: true, 'data-action': 'contact_us'
 ```
 
@@ -63,19 +63,19 @@ recaptcha_tags class: 'cf-turnstile', json: true, 'data-action': 'contact_us'
 
 - Add response param:
 
-```
+```ruby
 verify_recaptcha response: params['cf-turnstile-response']
 ```
 
 - Add request data (IP and Hostname):
 
-```
+```ruby
 verify_recaptcha response: params['cf-turnstile-response'], remoteip: request.ip, hostname: request.hostname
 ```
 
 - Add action verification:
 
-```
+```ruby
 verify_recaptcha response: params['cf-turnstile-response'], remoteip: request.ip, hostname: request.hostname, action: 'contact_us'
 ```
 
@@ -83,17 +83,17 @@ verify_recaptcha response: params['cf-turnstile-response'], remoteip: request.ip
 
 Example `recaptcha_reply`:
 
-```
+```javascript
 {
-action: messages, 
-cdata: , 
-challenge_ts: 2023-08-19T03:38:03.777Z, 
-error-codes: [], 
-hostname: 127.0.0.1, 
-metadata: {
-interactive: False
-}, 
-success: True
+  action: "messages",  
+  cdata: "", 
+  challenge_ts: "2023-08-19T03:38:03.777Z", 
+  error-codes: [], 
+  hostname: "127.0.0.1", 
+  metadata: {
+    interactive: false
+  }, 
+  success: true
 }
 ```
 
