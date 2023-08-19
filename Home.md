@@ -4,3 +4,4 @@
  - [Release Notes](https://github.com/ambethia/recaptcha/wiki/Release-Notes)
  - [Add form with Turbolinks, Recaptcha, and errors handling](https://github.com/ambethia/recaptcha/wiki/Add-form-with-Turbolinks,-Recaptcha,-and-errors-handling)
  - [Recaptcha with Turbo and Stimulus](https://github.com/ambethia/recaptcha/wiki/Recaptcha-with-Turbo-and-Stimulus)
+ - [Cloudflare Turnstile](https://github.com/ambethia/recaptcha/wiki/Cloudflare-Turnstile)
