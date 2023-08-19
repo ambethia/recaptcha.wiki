@@ -99,3 +99,6 @@ Example `recaptcha_reply`:
 
 - If you provided `data-cdata` in the `recaptcha_tags`, it will be returned in `recaptcha_reply[:cdata]`
 
+---
+
+Need to customise your widget to stop respecting dark mode? Want to shrink that checkbox? See the recaptcha_tag configuration options (via data-attributes) available at https://developers.cloudflare.com/turnstile/get-started/client-side-rendering/#configurations
