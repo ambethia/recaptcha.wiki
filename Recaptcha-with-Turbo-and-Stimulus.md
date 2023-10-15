@@ -112,6 +112,7 @@ def create
     # Everything is good
   else
     @user.validate # add any other validation errors
+    @user.errors.add(:base, t("recaptcha.errors.verification_failed")) unless check
     render :new
   end
 end
