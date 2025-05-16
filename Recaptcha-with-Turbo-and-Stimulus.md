@@ -15,7 +15,7 @@ By default we'll use Recaptcha v3. It must be wrapped in a turbo frame (please n
 
     <%= turbo_frame_tag 'recaptcha' do %>
       <div class="mb-3 row">
-        <%= recaptcha_v3 action: 'signup', site_key: ENV['RECAPTCHA_KEY_V3'], turbolinks: true %>
+        <%= recaptcha_v3 action: 'signup', site_key: ENV['RECAPTCHA_KEY_V3'], turbo: true %>
       </div>
     <% end %>
     
@@ -24,7 +24,7 @@ By default we'll use Recaptcha v3. It must be wrapped in a turbo frame (please n
 <% end %>
 ```
 
-Notice the usage of the `turbolinks` option which is mandatory in this setup.
+Notice the usage of the `turbo` option which is mandatory in this setup.
 
 ## Step 2: Verify Recaptcha v3 in your controller
 
