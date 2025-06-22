@@ -15,7 +15,7 @@ By default we'll use Recaptcha v3. It must be wrapped in a turbo frame (please n
 
     <%= turbo_frame_tag 'recaptcha' do %>
       <div class="mb-3 row">
-        <%= recaptcha_v3 action: 'signup', site_key: ENV['RECAPTCHA_KEY_V3'], turbo: true %>
+        <%= recaptcha_v3 action: 'signup', site_key: ENV['RECAPTCHA_SITE_KEY_V3'], turbo: true %>
       </div>
     <% end %>
     
@@ -56,7 +56,7 @@ If Recaptcha v3 check failed, we are going to display a regular "I'm not a robot
   <div class="mb-3 row"
     id='recaptchaV2'
     data-controller='recaptcha-v2'
-    data-recaptcha-v2-site-key-value="<%= ENV['RECAPTCHA_KEY'] %>"></div>
+    data-recaptcha-v2-site-key-value="<%= ENV['RECAPTCHA_SITE_KEY'] %>"></div>
 <% end %>
 ```
 
@@ -69,7 +69,7 @@ We are replacing the old recaptcha with a new one. Here you can also re-render t
   <div class="mb-3 row"
     id='recaptchaV2'
     data-controller='recaptcha-v2'
-    data-recaptcha-v2-site-key-value="<%= ENV['RECAPTCHA_KEY'] %>"></div>
+    data-recaptcha-v2-site-key-value="<%= ENV['RECAPTCHA_SITE_KEY'] %>"></div>
 <% end %>
 ```
 
