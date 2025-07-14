@@ -1,10 +1,9 @@
 [Turnstile](https://developers.cloudflare.com/turnstile/) is Cloudflare’s smart CAPTCHA alternative. It can be embedded into any website without sending traffic through Cloudflare and works without showing visitors a CAPTCHA.
 
-In order to have reCAPTCHA gem use Turnstile, you will need to have [PR#431](https://github.com/ambethia/recaptcha/pull/431) merged, or simply monkey-patch the verification to use POST. Reason being that the server-side verification call must be done via HTTP POST instead of GET: https://developers.cloudflare.com/turnstile/migration/migrating-from-recaptcha/
+In order to have reCAPTCHA gem use Turnstile, you will need to use v. >= 5.15.0 of this gem (with [PR#431](https://github.com/ambethia/recaptcha/pull/431) merged), or simply monkey-patch the verification to use POST. Reason being that the server-side verification call must be done via HTTP POST instead of GET: https://developers.cloudflare.com/turnstile/migration/migrating-from-recaptcha/
 
-1. Ensuring recaptcha gem sends server-side verification via POST:
+1. Ensuring recaptcha gem sends server-side verification via POST (**Only needed for v. < 5.15.0 of this gem**)
 
-**Assuming PR#431 has not been merged:**
 - Create lib/recaptcha.rb:
 
 ```ruby
